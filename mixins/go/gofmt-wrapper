@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+export GOROOT=/usr/local/go
+export GOPATH="${GOPATH:-${HOME:-/home/agent}/go}"
+export PATH="$GOROOT/bin:$GOPATH/bin:${PATH:-/usr/local/bin:/usr/bin:/bin}"
+
+exec "$GOROOT/bin/gofmt" "$@"

@@ -1,0 +1,21 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Node.js toolchain
+
+args:
+  nodeMajor:
+    default: "26"
+    description: "Node.js major release line to install."
+    enum:
+      - "22"
+      - "24"
+      - "26"
+    buildArg: NODE_MAJOR
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - registry.npmjs.org:443

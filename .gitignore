@@ -1,0 +1,15 @@
+# Local editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build outputs and logs
+*.log
+out/
+dist/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example

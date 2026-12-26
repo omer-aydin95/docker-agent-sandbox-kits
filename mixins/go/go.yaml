@@ -1,0 +1,20 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Go toolchain
+
+args:
+  goVersion:
+    default: "1.27.5"
+    description: "Exact Go patch release to install from the official Debian Trixie image."
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    buildArg: GO_VERSION
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - proxy.golang.org:443
+          - sum.golang.org:443
+          - storage.googleapis.com:443
